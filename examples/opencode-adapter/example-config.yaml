@@ -1,0 +1,19 @@
+# Example OpenCode adapter settings.
+# Do not put API keys in this file; authenticate the opencode CLI separately.
+
+model: opencode/grok-code-fast-1
+budget:
+  maxUsd: 1
+  softLimitUsd: 0.5
+  maxTokens: 10000
+verifier:
+  commands:
+    - pnpm test
+scope:
+  allowedPaths:
+    - README.md
+    - docs/oss/**
+  deniedPaths:
+    - .env
+    - "**/*.pem"
+    - apps/control-plane/**
